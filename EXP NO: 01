@@ -1,0 +1,39 @@
+# Intelligent Agent for Smart Home Environment
+
+def smart_home_agent(temperature, light, motion, smoke):
+
+    print("\n--- Smart Home Agent ---")
+
+    # Temperature control
+    if temperature > 30:
+        print("Temperature is high: AC turned ON")
+    else:
+        print("Temperature is normal: AC turned OFF")
+
+    # Light control
+    if light == "dark":
+        print("Room is dark: Lights turned ON")
+    else:
+        print("Sufficient light: Lights turned OFF")
+
+    # Motion detection
+    if motion == "yes":
+        print("Motion detected: Security system activated")
+    else:
+        print("No motion detected: Lights turned OFF")
+
+    # Smoke detection
+    if smoke == "yes":
+        print("WARNING! Smoke detected: Fire alarm activated")
+    else:
+        print("No smoke detected: Home is safe")
+
+
+# Get input from user
+temperature = float(input("Enter temperature: "))
+light = input("Enter light condition (dark/bright): ").lower()
+motion = input("Is motion detected? (yes/no): ").lower()
+smoke = input("Is smoke detected? (yes/no): ").lower()
+
+# Execute intelligent agent
+smart_home_agent(temperature, light, motion, smoke)
