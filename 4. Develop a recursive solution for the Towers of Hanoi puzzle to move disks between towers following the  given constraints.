@@ -1,0 +1,25 @@
+# Towers of Hanoi using Recursion
+
+def hanoi(n, source, auxiliary, destination):
+
+    if n == 1:
+        print("Move disk 1 from", source, "to", destination)
+        return
+
+    # Move n-1 disks to auxiliary tower
+    hanoi(n-1, source, destination, auxiliary)
+
+    # Move largest disk to destination
+    print("Move disk", n, "from", source, "to", destination)
+
+    # Move n-1 disks to destination tower
+    hanoi(n-1, auxiliary, source, destination)
+
+
+# Get input
+n = int(input("Enter number of disks: "))
+
+print("\nSteps to solve Towers of Hanoi:")
+hanoi(n, 'A', 'B', 'C')
+
+print("\nTotal moves:", 2**n - 1)
