@@ -1,0 +1,56 @@
+import heapq
+
+def greedy_best_first(graph, heuristic, start, goal):
+
+    queue = [(heuristic[start], start, [start])]
+    visited = set()
+
+    while queue:
+
+        h, city, path = heapq.heappop(queue)
+
+        if city == goal:
+            return path
+
+        if city not in visited:
+            visited.add(city)
+
+            for neighbor in graph[city]:
+                if neighbor not in visited:
+                    heapq.heappush(
+                        queue,
+                        (heuristic[neighbor], neighbor, path + [neighbor])
+                    )
+
+    return None
+
+
+# City connections
+graph = {
+    'A': ['B', 'C'],
+    'B': ['D', 'E'],
+    'C': ['F'],
+    'D': [],
+    'E': ['F'],
+    'F': []
+}
+
+# Estimated distance to goal F
+heuristic = {
+    'A': 10,
+    'B': 8,
+    'C': 5,
+    'D': 7,
+    'E': 3,
+    'F': 0
+}
+
+start = input("Enter starting city: ")
+goal = input("Enter destination city: ")
+
+path = greedy_best_first(graph, heuristic, start, goal)
+
+if path:
+    print("Route Found:", " -> ".join(path))
+else:
+    print("No route found!")
