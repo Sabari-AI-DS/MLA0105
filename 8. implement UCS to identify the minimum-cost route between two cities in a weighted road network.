@@ -1,0 +1,44 @@
+import heapq
+
+def ucs(graph, start, goal):
+    queue = [(0, start, [start])]
+    visited = set()
+
+    while queue:
+        cost, city, path = heapq.heappop(queue)
+
+        if city == goal:
+            return cost, path
+
+        if city not in visited:
+            visited.add(city)
+
+            for neighbor, distance in graph[city]:
+                if neighbor not in visited:
+                    heapq.heappush(
+                        queue,
+                        (cost + distance, neighbor, path + [neighbor])
+                    )
+
+    return None, None
+
+
+# Weighted road network
+graph = {
+    'A': [('B', 4), ('C', 2)],
+    'B': [('D', 5), ('E', 10)],
+    'C': [('B', 1), ('D', 8)],
+    'D': [('E', 2)],
+    'E': []
+}
+
+start = input("Enter starting city: ")
+goal = input("Enter destination city: ")
+
+cost, path = ucs(graph, start, goal)
+
+if path:
+    print("Minimum Cost Route:", " -> ".join(path))
+    print("Total Cost:", cost)
+else:
+    print("No route found!")
