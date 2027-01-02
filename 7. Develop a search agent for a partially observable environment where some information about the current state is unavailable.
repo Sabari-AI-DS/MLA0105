@@ -1,0 +1,57 @@
+# Partially Observable Environment
+
+def search_agent(environment, start, goal):
+
+    position = start
+    visited = []
+
+    print("Agent Starting Position:", position)
+
+    while position != goal:
+
+        visited.append(position)
+
+        print("\nCurrent Location:", position)
+
+        # Agent observes available information
+        if position in environment:
+            neighbors = environment[position]
+
+            found = False
+
+            for location in neighbors:
+                if location not in visited:
+                    position = location
+                    found = True
+                    break
+
+            if not found:
+                print("No new location found!")
+                break
+
+        else:
+            print("Location information unavailable!")
+            break
+
+    if position == goal:
+        print("\nGoal Reached:", goal)
+
+    print("Visited Locations:", visited)
+
+
+# Environment
+environment = {
+    'A': ['B', 'C'],
+    'B': ['D'],
+    'C': ['E'],
+    'D': ['F'],
+    'E': ['F'],
+    'F': []
+}
+
+# Input
+start = input("Enter starting location: ")
+goal = input("Enter goal location: ")
+
+# Search Agent
+search_agent(environment, start, goal)
