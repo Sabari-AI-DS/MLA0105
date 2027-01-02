@@ -1,0 +1,30 @@
+# Monkey and Banana Problem
+
+monkey = "Door"
+box = "Window"
+banana = "Center"
+monkey_height = "Low"
+
+print("Initial State:")
+print("Monkey is at:", monkey)
+print("Box is at:", box)
+print("Banana is at:", banana)
+
+# Step 1: Monkey moves to the box
+print("\nStep 1: Monkey moves to the box")
+monkey = box
+
+# Step 2: Monkey pushes the box under the banana
+print("Step 2: Monkey pushes the box to the center")
+box = banana
+monkey = banana
+
+# Step 3: Monkey climbs the box
+print("Step 3: Monkey climbs the box")
+monkey_height = "High"
+
+# Step 4: Monkey grabs the banana
+print("Step 4: Monkey grabs the banana")
+
+print("\nGoal State:")
+print("Monkey has obtained the banana!")
